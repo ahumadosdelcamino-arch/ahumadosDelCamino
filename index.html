@@ -16,8 +16,6 @@
       --gold: #FDE68A;
       --text: #FAF6F1;
       --muted: #A8A29E;
-      --wa: #25D366;
-      --wa-dark: #128C7E;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -123,6 +121,16 @@
       background: linear-gradient(90deg, #FFFFFF, #FDE68A, #FFFFFF);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      position: relative;
+      z-index: 2;
+      margin: 5px 0 0;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--gold);
+      opacity: 0.9;
     }
 
     .hero-meta {
@@ -570,16 +578,17 @@
     </div>
 
     <h1 id="bizTitle">AHUMADOS DEL CAMINO</h1>
+    <p class="tagline">Bienvenidos a Pore, Pueblo Patrimonio de Colombia</p>
 
     <div class="hero-meta">
       <span class="pill" id="nitPill">🧾 NIT 9431592-0</span>
-      <span class="pill" id="addrPill">📍 Cr 20 # 14-01 • Pore, Casanare</span>
+      <span class="pill" id="addrPill">📍 Cr 20 # 14-01 • Ruta Nacional 65 • Pore, Casanare</span>
       <a id="waTopLink" class="pill wa-pill" href="#" target="_blank" rel="noopener">📲 WhatsApp: 317 421 2890</a>
     </div>
   </header>
 
   <div class="sticky">
-    <input id="searchInput" class="search" type="search" placeholder="🔍 Buscar churrasco, trucha, picada, jugo..." />
+    <input id="searchInput" class="search" type="search" placeholder="🔍 Buscar churrasco, trucha, picada, jugo, café..." />
     <div id="tabs" class="tabs"></div>
   </div>
 
@@ -680,13 +689,12 @@
     const CONFIG = {
       businessName: 'AHUMADOS DEL CAMINO',
       nit: '9431592-0',
-      address: 'Cr 20 # 14-01 • Sobre la Marginal de la Selva • Pore, Casanare',
+      address: 'Cr 20 # 14-01 • Ruta Nacional 65 • Pore, Casanare',
       whatsapp: '573174212890',
       whatsappDisplay: '317 421 2890',
-      juxtaWhatsapp: '573224754798' // <-- Cambia por tu número de WhatsApp de Juxta Services
+      juxtaWhatsapp: '573174212890' // <-- Cambia por tu número de WhatsApp de Juxta Services
     };
 
-    // Fotos gastronómicas verificadas (puedes reemplazar cualquiera por fotos reales subidas a GitHub, ej: "fotos/churrasco.jpg")
     const PHOTOS = {
       grill: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=500&q=80',
       chicken: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=500&q=80',
@@ -700,105 +708,115 @@
       drink: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80'
     };
 
+    // =========================================================================
+    // CARTA OFICIAL ACTUALIZADA — AHUMADOS DEL CAMINO
+    // =========================================================================
     const MENU = [
       {
         id: 'parrilla',
         name: '🔥 Parrilla',
         items: [
-          { name: 'Churrasco tradicional', price: 45000, desc: 'Corte jugoso a la brasa con acompañamientos de la casa', img: PHOTOS.grill },
-          { name: 'Carne Oreada', price: 35000, desc: 'Auténtico sabor ahumado y tradicional del llano', img: PHOTOS.grill },
-          { name: 'Carne a la plancha', price: 30000, desc: 'Corte tierno sellado a la plancha', img: PHOTOS.grill },
-          { name: 'Punta de anca', price: 48000, desc: 'Corte selecto a la parrilla en su punto ideal', img: PHOTOS.grill },
-          { name: 'Baby beef', price: 50000, desc: 'Lomo suave a la brasa', img: PHOTOS.grill },
+          { name: 'Churrasco', price: 45000, desc: 'Corte jugoso a la parrilla con acompañamientos de la casa', img: PHOTOS.grill },
+          { name: 'Carne oreada', price: 35000, desc: 'Auténtico sabor ahumado tradicional del llano', img: PHOTOS.grill },
+          { name: 'Carne a la plancha', price: 30000, desc: 'Corte tierno asado a la plancha', img: PHOTOS.grill },
+          { name: 'Punta de anca', price: 48000, desc: 'Corte selecto a la brasa en su punto ideal', img: PHOTOS.grill },
+          { name: 'Baby beef', price: 50000, desc: 'Lomo suave y jugoso a la parrilla', img: PHOTOS.grill },
           { name: 'Lomo fino madurado, a la parrilla', price: 65000, desc: 'Bañado en salsa de champiñones de la casa', img: PHOTOS.grill },
-          { name: 'Chuleta de cerdo', price: 30000, desc: 'Jugosa a la parrilla o plancha', img: PHOTOS.grill },
-          { name: 'Costillitas BBQ', price: 45000, desc: 'Costillas ahumadas bañadas en salsa BBQ artesanal', img: PHOTOS.grill },
+          { name: 'Chuleta de cerdo', price: 30000, desc: 'Jugosa y dorada a la parrilla', img: PHOTOS.grill },
+          { name: 'Costillitas BBQ', price: 45000, desc: 'Costillas ahumadas bañadas en salsa BBQ de la casa', img: PHOTOS.grill },
           { name: 'Pechuga a la plancha', price: 30000, desc: 'Pechuga fileteada asada a la plancha', img: PHOTOS.chicken },
           { name: 'Pechuga hawaiana', price: 40000, desc: 'Gratinada con piña caramelizada y queso', img: PHOTOS.chicken }
         ]
       },
       {
         id: 'picadas',
-        name: '🍔 Picadas y Hamburguesas',
+        name: '🍔 Picada y Hamburguesa',
         items: [
-          { name: 'Picada Ahumados del Camino (Para 2)', price: 50000, desc: 'Carne de res, cerdo, chicharrón, chorizo, rellena, papa y yuca al vapor, arepitas y ají de la casa', img: PHOTOS.platter },
-          { name: 'Picada Ahumados del Camino (Para 4)', price: 100000, desc: 'Carne de res, cerdo, chicharrón, chorizo, rellena, papa y yuca al vapor, arepitas y ají de la casa', img: PHOTOS.platter },
-          { name: 'Hamburguesa de la casa', price: 25000, desc: 'Carne artesanal a la parrilla con papas a la francesa', img: PHOTOS.platter }
+          { name: 'Picada Ahumados del Camino (Porción para 2)', price: 50000, desc: 'Carne de res, de cerdo, chicharrón, chorizo, rellena, papa y yuca al vapor, arepitas y ají de la casa', img: PHOTOS.platter },
+          { name: 'Picada Ahumados del Camino (Porción para 4)', price: 100000, desc: 'Carne de res, de cerdo, chicharrón, chorizo, rellena, papa y yuca al vapor, arepitas y ají de la casa', img: PHOTOS.platter },
+          { name: 'Hamburguesa de la casa con papa a la francesa', price: 25000, desc: 'Hamburguesa artesanal acompañada de papas a la francesa', img: PHOTOS.platter }
         ]
       },
       {
         id: 'pescados',
         name: '🐟 Pescados',
         items: [
-          { name: 'Trucha a la plancha', price: 40000, desc: 'Elige tu preparación: Al ajillo / Gratinada / Hawaiana', img: PHOTOS.fish },
-          { name: 'Trucha a la plancha con camarones', price: 45000, desc: 'Trucha fresca coronada con salsa de camarones', img: PHOTOS.seafood },
-          { name: 'Ceviche de camarones', price: 30000, desc: 'Fresco y bien sazonado, servido con acompañante', img: PHOTOS.seafood },
-          { name: 'Cachama en salsa criolla', price: 30000, desc: 'Sazón casera con hogao tradicional', img: PHOTOS.fish },
-          { name: 'Mojarra frita', price: 30000, desc: 'Dorada y crocante por fuera, jugosa por dentro', img: PHOTOS.fish },
-          { name: 'Salmón', price: 60000, desc: 'En salsa de maracuyá acompañado de puré de papa y camarones', img: PHOTOS.fish }
+          { name: 'Trucha a la plancha', price: 40000, desc: 'Al ajillo, gratinada o hawaiana', img: PHOTOS.fish },
+          { name: 'Trucha a la plancha con camarones', price: 45000, desc: 'Trucha fresca acompañada de salsa de camarones', img: PHOTOS.seafood },
+          { name: 'Ceviche de camarones', price: 38000, desc: 'Fresco y bien sazonado', img: PHOTOS.seafood },
+          { name: 'Cachama en salsa criolla', price: 30000, desc: 'Sazón casera con salsa criolla tradicional', img: PHOTOS.fish },
+          { name: 'Mojarra Frita', price: 30000, desc: 'Dorada y crocante por fuera, jugosa por dentro', img: PHOTOS.fish },
+          { name: 'Salmón', price: 60000, desc: 'Salmón en salsa de maracuyá acompañado de puré de papa y camarones', img: PHOTOS.fish }
+        ]
+      },
+      {
+        id: 'finde',
+        name: '🗓️ Fines de Semana',
+        items: [
+          { name: 'Carne asada a la llanera', price: 30000, desc: 'Especial de fines de semana', img: PHOTOS.grill },
+          { name: 'Sancocho de Gallina', price: 25000, desc: 'Especial de fines de semana', img: PHOTOS.soup }
         ]
       },
       {
         id: 'desayunos',
         name: '🌅 Desayunos',
         items: [
-          { name: 'Opción 1: Ayaca con chocolate y pan', price: 12000, desc: 'Tradición llanera recién salida', img: PHOTOS.platter },
-          { name: 'Opción 2: Huevos al gusto + caldo', price: 15000, desc: 'Incluye bebida caliente y pan', img: PHOTOS.soup },
-          { name: 'Opción 3: Bandeja con carne + caldo', price: 20000, desc: 'Incluye bebida fría o caliente y pan', img: PHOTOS.grill },
-          { name: 'Opción 4: Caldo de curito', price: 22000, desc: 'Temporada • Con plátano maduro o yuca al vapor + bebida', img: PHOTOS.soup }
+          { name: 'Opción 1: Ayaca con chocolate y pan', price: 12000, desc: 'Desayuno tradicional llanero', img: PHOTOS.platter },
+          { name: 'Opción 2: Huevos al gusto + caldo + bebida caliente + pan', price: 15000, desc: 'Completo y recién preparado', img: PHOTOS.soup },
+          { name: 'Opción 3: Bandeja con carne + caldo + bebida fría o caliente + pan', price: 20000, desc: 'Desayuno especial con carne', img: PHOTOS.grill },
+          { name: 'Opción 4: Caldo de curito', price: 22000, desc: 'Exclusivo de Semana Santa • Con plátano maduro o yuca al vapor y bebida', img: PHOTOS.soup }
         ]
       },
       {
         id: 'almuerzos',
         name: '🍛 Almuerzos del Día',
         items: [
-          { name: 'Lunes: Lengua en salsa', price: 30000, desc: 'Especial de los lunes', img: PHOTOS.lunch },
-          { name: 'Martes: Bandeja paisa', price: 30000, desc: 'Especial de los martes', img: PHOTOS.lunch },
-          { name: 'Miércoles: Huesitos de marrano en salsa criolla', price: 30000, desc: 'Especial de los miércoles', img: PHOTOS.lunch },
-          { name: 'Jueves: Pasta Ahumados del Camino', price: 30000, desc: 'Especial de los jueves', img: PHOTOS.platter },
-          { name: 'Viernes: Guiso de cola de res', price: 30000, desc: 'Especial de los viernes', img: PHOTOS.lunch },
-          { name: 'Carne asada a la llanera', price: 25000, desc: 'Especial de fines de semana', img: PHOTOS.grill },
-          { name: 'Sancocho de gallina', price: 20000, desc: 'Especial de fines de semana', img: PHOTOS.soup }
+          { name: 'Lunes: Lengua en salsa', price: 30000, desc: 'Almuerzo especial de los lunes', img: PHOTOS.lunch },
+          { name: 'Martes: Bandeja Paisa', price: 30000, desc: 'Almuerzo especial de los martes', img: PHOTOS.lunch },
+          { name: 'Miércoles: Huesitos de Cerdo Guisados', price: 30000, desc: 'Almuerzo especial de los miércoles', img: PHOTOS.lunch },
+          { name: 'Jueves: Pasta ahumada del camino', price: 30000, desc: 'Almuerzo especial de los jueves', img: PHOTOS.platter },
+          { name: 'Viernes: Guiso de cola de res', price: 30000, desc: 'Almuerzo especial de los viernes', img: PHOTOS.lunch }
         ]
       },
       {
         id: 'sopas',
         name: '🥣 Sopas y Cremas',
         items: [
-          { name: 'Sopa del día', price: 15000, desc: 'Receta casera recién preparada', img: PHOTOS.soup },
+          { name: 'Sopa del día', price: 15000, desc: 'Receta casera de la abuela', img: PHOTOS.soup },
           { name: 'Crema de cebolla', price: 18000, desc: 'Cremosa y aromática', img: PHOTOS.soup },
-          { name: 'Crema de pollo', price: 22000, desc: 'Con pollo desmechado y toque de la casa', img: PHOTOS.soup },
-          { name: 'Crema de curito', price: 25000, desc: 'Especial de temporada', img: PHOTOS.soup }
+          { name: 'Crema de pollo', price: 22000, desc: 'Con pollo desmechado de la casa', img: PHOTOS.soup },
+          { name: 'Crema de curito', price: 25000, desc: 'Temporada de Semana Santa', img: PHOTOS.soup },
+          { name: 'Sopa Ramen instantáneo', price: 15000, desc: 'Preparada al momento', img: PHOTOS.soup }
         ]
       },
       {
         id: 'entradas',
         name: '🥟 Entradas',
         items: [
-          { name: 'Chorizos ahumados del Camino', price: 15000, desc: 'Ahumados en casa, jugosos y dorados', img: PHOTOS.grill },
-          { name: 'Rellenas criollas', price: 10000, desc: 'Receta tradicional artesanal', img: PHOTOS.platter },
-          { name: 'Chicharroncitos con yuca o papa al vapor', price: 10000, desc: 'Crocantes y recién hechos', img: PHOTOS.sides },
-          { name: 'Empanadas de maíz x 5 Unid.', price: 10000, desc: 'Acompañadas con ají de la casa', img: PHOTOS.sides },
+          { name: 'Chorizos ahumados del Camino x2', price: 15000, desc: 'Ahumados de la casa', img: PHOTOS.grill },
+          { name: 'Rellenas criollas x2', price: 10000, desc: 'Receta tradicional artesanal', img: PHOTOS.platter },
+          { name: 'Chicharrón con yuca o papa al vapor', price: 15000, desc: 'Crocante y recién hecho', img: PHOTOS.sides },
+          { name: 'Empanadas de maíz x 5 unidades', price: 10000, desc: 'Acompañadas con ají de la casa', img: PHOTOS.sides },
           { name: 'Arepa de maíz peto con hogao o queso', price: 5000, desc: 'Asada al momento', img: PHOTOS.sides },
-          { name: 'Maduro asado con queso', price: 8000, desc: 'Plátano dulce relleno de queso derretido', img: PHOTOS.sides },
+          { name: 'Maduro asado con queso', price: 10000, desc: 'Plátano dulce relleno de queso', img: PHOTOS.sides },
           { name: 'Nuggets de pollo con salsa de la casa', price: 10000, desc: 'Ideales para compartir o niños', img: PHOTOS.chicken },
-          { name: 'Tungo de arroz', price: 5000, desc: 'Sabor típico casanareño', img: PHOTOS.rice },
-          { name: 'Canastilla de pan', price: 5000, desc: 'Pan fresco de acompañamiento', img: PHOTOS.platter }
+          { name: 'Tungo de arroz', price: 5000, desc: 'Tradición llanera', img: PHOTOS.rice },
+          { name: 'Canastilla de pan', price: 5000, desc: 'Pan fresco de acompañamiento', img: PHOTOS.platter },
+          { name: 'Tablas de queso', price: 20000, desc: 'Selección de quesos para compartir', img: PHOTOS.platter }
         ]
       },
       {
         id: 'porciones',
         name: '🍟 Porciones Adicionales',
         items: [
-          { name: 'Yuca cocida', price: 5000, img: PHOTOS.sides },
+          { name: 'Yuca Cocida', price: 5000, img: PHOTOS.sides },
           { name: 'Papa cocida', price: 5000, img: PHOTOS.sides },
-          { name: 'Arroz blanco', price: 4000, img: PHOTOS.rice },
+          { name: 'Arroz Blanco', price: 3000, img: PHOTOS.rice },
           { name: 'Arroz con pega', price: 5000, img: PHOTOS.rice },
-          { name: 'Yuca frita', price: 8000, img: PHOTOS.sides },
+          { name: 'Yuca Frita', price: 8000, img: PHOTOS.sides },
           { name: 'Patacones', price: 8000, img: PHOTOS.sides },
           { name: 'Papas criollas', price: 8000, img: PHOTOS.sides },
-          { name: 'Papas a la francesa', price: 8000, img: PHOTOS.sides },
-          { name: 'Ensalada de la casa', price: 8000, img: PHOTOS.lunch }
+          { name: 'Papas a la francesa', price: 8000, img: PHOTOS.sides }
         ]
       },
       {
@@ -806,42 +824,56 @@
         name: '🍨 Postres',
         items: [
           { name: 'Brownie con helado', price: 8000, img: PHOTOS.platter },
-          { name: 'Brevas con arequipe y queso', price: 8000, img: PHOTOS.platter },
-          { name: 'Cuajada correada con dulce de mora', price: 8000, img: PHOTOS.platter },
+          { name: 'Brevas con arequipe', price: 8000, img: PHOTOS.platter },
+          { name: 'Cuajada bañada con dulce de mora', price: 8000, img: PHOTOS.platter },
           { name: 'Oblea con arequipe', price: 2000, img: PHOTOS.platter },
-          { name: 'Helado (porción)', price: 5000, img: PHOTOS.platter },
+          { name: 'Helado (Porción)', price: 5000, img: PHOTOS.platter },
           { name: 'Helado San Jerónimo', price: 10000, img: PHOTOS.platter }
         ]
       },
       {
-        id: 'bebidas',
-        name: '🥤 Bebidas',
+        id: 'bebidas-frias',
+        name: '🥤 Bebidas Frías',
         items: [
           { name: 'Gaseosas', price: 5000, img: PHOTOS.drink },
           { name: 'Jugo en agua', price: 6000, desc: 'Pregunta por las frutas del día', img: PHOTOS.drink },
           { name: 'Jugo en leche', price: 8000, desc: 'Pregunta por las frutas del día', img: PHOTOS.drink },
+          { name: 'Cítrica', price: 10000, desc: 'Refrescante bebida cítrica de la casa', img: PHOTOS.drink },
           { name: 'Jarra de limonada', price: 10000, desc: 'Natural, fría y recién exprimida', img: PHOTOS.drink },
-          { name: 'Jarra de Guarapo de la finca', price: 8000, desc: 'Tradicional y refrescante', img: PHOTOS.drink },
-          { name: 'Tinto', price: 3000, img: PHOTOS.drink },
+          { name: 'Jarra de Guarapo de la finca', price: 8000, desc: 'Tradicional y refrescante', img: PHOTOS.drink }
+        ]
+      },
+      {
+        id: 'bebidas-calientes',
+        name: '☕ Bebidas Calientes',
+        items: [
+          { name: 'Tinto', price: 5000, img: PHOTOS.drink },
           { name: 'Aromática', price: 3000, img: PHOTOS.drink },
           { name: 'Chocolate', price: 8000, img: PHOTOS.drink },
           { name: 'Café con leche', price: 8000, img: PHOTOS.drink },
+          { name: 'Milo frío o caliente', price: 15000, img: PHOTOS.drink }
+        ]
+      },
+      {
+        id: 'licores',
+        name: '🍻 Bebidas Alcohólicas',
+        items: [
           { name: 'Cerveza nacional', price: 5000, img: PHOTOS.drink },
-          { name: 'Cerveza importada', price: 8000, img: PHOTOS.drink },
+          { name: 'Cerveza Importada', price: 8000, img: PHOTOS.drink },
           { name: 'Aguardiente llanero', price: 60000, img: PHOTOS.drink },
           { name: 'Aguardiente Néctar Light', price: 60000, img: PHOTOS.drink },
           { name: 'Aguardiente Antioqueño', price: 70000, img: PHOTOS.drink },
           { name: 'Aguardiente Amarillo', price: 70000, img: PHOTOS.drink },
-          { name: 'Ron Defensor', price: 60000, img: PHOTOS.drink },
+          { name: 'Ron defensor', price: 60000, img: PHOTOS.drink },
           { name: 'Ron Viejo de Caldas', price: 70000, img: PHOTOS.drink },
-          { name: 'Botella de vino chileno', price: 60000, img: PHOTOS.drink },
+          { name: 'Botella de vino Chileno', price: 60000, img: PHOTOS.drink },
           { name: 'Botella de vino Gato Negro', price: 70000, img: PHOTOS.drink },
-          { name: 'Botella de vino Dubonnet', price: 70000, img: PHOTOS.drink },
+          { name: 'Botella de Dubonnet', price: 70000, img: PHOTOS.drink },
           { name: 'Tequila José Cuervo', price: 120000, img: PHOTOS.drink },
-          { name: 'Crema de whisky Baileys', price: 110000, img: PHOTOS.drink },
+          { name: 'Crema de Whisky Baileys', price: 110000, img: PHOTOS.drink },
           { name: 'Botella de Buchanan\'s', price: 270000, img: PHOTOS.drink },
           { name: 'Botella de Old Parr', price: 280000, img: PHOTOS.drink },
-          { name: 'Botella de Johnnie Walker', price: 280000, img: PHOTOS.drink }
+          { name: 'Botella de Johnnie Walker', price: 250000, img: PHOTOS.drink }
         ]
       }
     ];
@@ -853,7 +885,6 @@
     let zoomItem = null;
     const picks = {};
 
-    // Inicializar encabezado y pie de página
     document.getElementById('bizTitle').textContent = CONFIG.businessName;
     document.getElementById('nitPill').textContent = '🧾 NIT ' + CONFIG.nit;
     document.getElementById('addrPill').textContent = '📍 ' + CONFIG.address;
@@ -863,7 +894,7 @@
 
     document.getElementById('bizLegal').innerHTML =
       '<strong>' + CONFIG.businessName + '</strong> • NIT ' + CONFIG.nit + '<br />' +
-      CONFIG.address + '<br />Precios y disponibilidad sujetos a la jornada del día.';
+      CONFIG.address + ' • Llanos Orientales<br />Bienvenidos a Pore, Pueblo Patrimonio de Colombia.';
 
     document.getElementById('juxtaLink').href =
       'https://wa.me/' + CONFIG.juxtaWhatsapp + '?text=' +
